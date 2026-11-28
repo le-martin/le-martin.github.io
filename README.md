@@ -10,7 +10,6 @@ Personal academic website for **Martin Le** (Ph.D. Candidate @ TU Braunschweig),
 | --- | --- |
 | `/` | Home / about |
 | `/learn-german/` | Expo / React Native web app (pre-built SPA) |
-| `/mathe-5/` | Mathe-Übungs-App Klasse 5 (vorgebaute Vite/React SPA, Quelle in einem privaten Repo) |
 | `/restaurant/` | Sura Korean restaurant site (standalone HTML/CSS/JS) |
 | `/dresden/` | Dresden travel guide (standalone HTML/CSS/JS, Leaflet map) |
 | `/ausflug-oberlausitz/` | Reisebegleiter Tagesausflug Oberlausitz (Bautzen, Löbau, Zittau; DE/EN/KO) |
