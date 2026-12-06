@@ -158,4 +158,4 @@ redirect_from:
 
 ***
 
-Last updated on July 15, 2025.
+Last updated on December 6, 2026.
