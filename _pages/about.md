@@ -158,4 +158,4 @@ redirect_from:
 
 ***
 
-Last updated on December 6, 2026.
+Last updated on {{ page.path | git_last_modified | date: "%B %-d, %Y" }}.
