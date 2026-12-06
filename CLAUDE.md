@@ -61,8 +61,8 @@ docker-compose up
 
 ```bash
 bundle install
-bundle exec jekyll serve -l -H localhost
-# Site available at http://localhost:4000
+bundle exec jekyll serve -l -H localhost -o
+# Site available at http://localhost:4000 (-o opens it in the browser)
 ```
 
 ### JavaScript Build
