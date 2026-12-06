@@ -161,7 +161,7 @@ May–June 2025
 
 ## Peer Review
 
-- Reviewed for IEEE WCNC, EuCNC & 6G Summit, IEEE ICC, IEEE ICASSP, IEEE ISIT, IEEE ISWCS, IEEE GLOBECOM workshops, EURASIP Journal on Wireless Communications and Networking, and IEEE Transactions on Signal Processing between 2019 and 2025.
+- Reviewed for IEEE WCNC, EuCNC & 6G Summit, IEEE ICC, IEEE ICASSP, IEEE ISIT, IEEE ISWCS, IEEE GLOBECOM workshops, EURASIP Journal on Wireless Communications and Networking, and IEEE Transactions on Signal Processing between 2019 and 2027.
 
 ## Funding and Service
 
