@@ -62,6 +62,34 @@ A web application for managing party events, with user accounts, a database, and
 
 A Lego Mindstorms robot that follows solid, dashed, curved, and zigzag lines while avoiding obstacles.
 
+## Side projects
+
+Small tools I build in my own time, with Claude Code as a pair programmer. Each one is live on this site.
+
+### How Wi-Fi learns the right speed
+
+*Interactive explainer. HTML, CSS and JavaScript, no framework.*
+
+A short introduction to WiFi-CUTS in everyday words, for researchers in other fields and friends who want to know what I do. Writing it is also practice in explaining and presenting my work. A small simulation in the browser lets you change the signal strength and compare how different strategies pick a speed. [Open the explainer](/wifi-speed/)
+
+### <span lang="ko">독일어 공부</span> (Learn German)
+
+*Web app for Korean speakers. Expo and React Native for Web.*
+
+I built this for a Korean friend who is learning German. It is a German course with explanations in Korean. It covers levels A1 to B2 with vocabulary, articles, verb forms and fill-in-the-blank exercises. I build it as a React Native app and publish the web version here as a static single-page app. [Open the app](/learn-german/)
+
+### Dresden Travel Guide
+
+*Travel guide in six languages. JavaScript, Leaflet and OpenStreetMap.*
+
+I made this for friends who visit me. It puts sights, food and cafés in Dresden on one map, in German, English, Korean, Vietnamese, Chinese and Japanese. A service worker caches the page so it still opens with a weak connection. [Open the guide](/dresden/)
+
+### Day-trip planners
+
+*Trip companions in three languages. JavaScript, Leaflet, Open-Meteo.*
+
+I use these on my own day trips by train to guide me through the day. Each one has a timeline, walking maps, opening hours that show whether a place is open right now, countdowns to the next connection and a weather forecast. All content lives in one data file, so the same code works for every trip. [Leipzig](/ausflug-leipzig/), [Oberlausitz](/ausflug-oberlausitz/)
+
 ## Experience & education
 
 ### PhD Student / Research Associate
