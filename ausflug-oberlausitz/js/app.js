@@ -221,7 +221,8 @@
     var name = C(s, "name");
     var media = s.photo
       ? '<img src="' + s.photo.src + '" alt="' + esc(name) + '" loading="lazy" decoding="async" width="960" height="600">' +
-        '<a class="sight__credit" href="' + s.photo.credit + '" target="_blank" rel="noopener">' + esc(U("photo")) + ": Wikimedia Commons</a>"
+        '<span class="sight__credit"><a href="' + esc(s.photo.credit) + '" target="_blank" rel="noopener">' + esc(U("photo")) + ": " + esc(s.photo.author || "Wikimedia Commons") + "</a>" +
+        (s.photo.license ? ' · <a href="' + esc(s.photo.licenseUrl) + '" target="_blank" rel="noopener">' + esc(s.photo.license) + "</a>" : "") + "</span>"
       : "";
     var walk = "";
     if (s.walkFrom) walk = s.walkFrom.key ? U("walkWithLabel", walkText(s.walkFrom.key), C(s, "walkLabel") || s.walkFrom.label) : (C(s, "walkText") || s.walkFrom.text);

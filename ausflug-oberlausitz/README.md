@@ -34,7 +34,7 @@ ausflug-oberlausitz/
 └── README.md
 ```
 
-Es gibt keinen Build-Schritt und keine npm-Abhängigkeiten. Leaflet 1.9.4 kommt von cdnjs, die Schriften (Fraunces, Inter) kommen von Google Fonts, die Fotos von Wikimedia Commons.
+Es gibt keinen Build-Schritt und keine npm-Abhängigkeiten. Leaflet 1.9.4 kommt von cdnjs, die Schriften (Fraunces, Inter) kommen von Google Fonts, die Fotos von Wikimedia Commons (die drei Löbauer Fotos liegen lokal in `images/`).
 
 ## Lokal starten
 
@@ -105,4 +105,4 @@ Wichtige Befunde der Recherche:
 
 > Bitte am Reisetag aktuelle Abfahrtszeiten und mögliche Fahrplanänderungen in DB Navigator bzw. ZVON prüfen.
 
-Fotos: Wikimedia Commons. Urheber und Lizenz stehen auf der jeweils verlinkten Dateiseite. Karten: © OpenStreetMap-Mitwirkende.
+Fotos: Wikimedia Commons. Urheber und Lizenz stehen auf der jeweils verlinkten Dateiseite, für die lokal gespeicherten Fotos auch direkt am Bild und in `images/credits.json`. Karten: © OpenStreetMap-Mitwirkende.
