@@ -21,7 +21,7 @@ _config_docker.yml   # Docker override (port binding)
 _data/               # YAML/JSON data files (navigation, authors, CV)
 _includes/           # Reusable HTML partials (header, footer, sidebar, etc.)
 _layouts/            # Page layout templates (default, single, archive, talk, cv)
-_pages/              # Theme pages: about.md (/phd/), cv.md (/phd/cv/), portfolio-landing.md (/portfolio/), learned.html (/learned/), dresden.html, 404.md
+_pages/              # Theme pages: about.md (/phd/), cv.md (/phd/cv/), portfolio-landing.md (/portfolio/), learned.html (/learned/), wifi-speed.html (/wifi-speed/, standalone research explainer with its own CSS/JS), dresden.html, 404.md
 _plugins/            # Custom Jekyll plugins (Ruby 3 compatibility)
 _sass/               # Sass stylesheets
 assets/              # Static assets (JS, CSS, images, fonts)

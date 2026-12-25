@@ -16,7 +16,7 @@ A researcher's notebook: warm paper, serif headings, one teal accent. Applies to
 
 - Use the variables, not raw colour codes, so dark mode keeps working.
 - Teal is for links and focus, not decoration. On the raised surface, links use the text colour (teal is too pale there).
-- Colours are defined in `_sass/theme/` and again in `index.html`. Change both, plus `theme-color` in `_includes/head/custom.html`.
+- Colours are defined in `_sass/theme/` and again in `index.html` and `_pages/wifi-speed.html`. Change all of them, plus `theme-color` in `_includes/head/custom.html`.
 
 ## Type and layout
 
