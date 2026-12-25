@@ -1,16 +1,38 @@
 ---
 permalink: /learned/
 title: "Things I learned"
-description: "Things Martin Le learned and posts worth reading, on software, money and whatever else came up."
+description: "What Martin Le is learning right now, and posts worth reading on software, money and whatever else came up."
 author_profile: true
 ---
 
-<p>Posts worth reading and things I picked up along the way, newest first.</p>
+<p>What I'm learning right now, and posts worth reading with what I took from them.</p>
+
+{% if site.data.learning %}
+<h2 id="learning">Currently learning</h2>
+
+<ul class="learned">
+{% for entry in site.data.learning %}
+  <li>
+    <h3>{% if entry.url %}<a href="{{ entry.url | escape }}" rel="noopener">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
+    {% if entry.progress %}<div class="learned__note">{{ entry.progress | markdownify }}</div>{% endif %}
+    <p class="learned__meta">
+      {% if entry.by %}<span>{{ entry.by | escape }}</span>{% endif %}
+      {% if entry.status %}<span>{{ entry.status | escape }}</span>{% endif %}
+      {% if entry.updated %}<span>Updated <time datetime="{{ entry.updated | date: '%Y-%m-%d' }}">{{ entry.updated | date: "%B %-d, %Y" }}</time></span>{% endif %}
+    </p>
+  </li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<h2 id="reading">Reading list</h2>
+
+<p>Newest first.</p>
 
 <ul class="learned">
 {% for entry in site.data.learned %}
   <li>
-    <h2>{% if entry.url %}<a href="{{ entry.url | escape }}" rel="noopener">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h2>
+    <h3>{% if entry.url %}<a href="{{ entry.url | escape }}" rel="noopener">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
     {% if entry.learned %}<div class="learned__note">{{ entry.learned | markdownify }}</div>{% endif %}
     <p class="learned__meta">
       {% if entry.by %}<span>{{ entry.by | escape }}</span>{% endif %}
