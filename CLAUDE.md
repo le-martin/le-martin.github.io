@@ -30,6 +30,7 @@ learn-german/        # Expo React Native web app (pre-built SPA)
   _expo/static/      # Expo static assets (JS bundles, etc.)
   index.html         # SPA entry point
   404.html           # SPA fallback for client-side routing
+docs/DESIGN.md       # Design guide: colours, type, layout, tone (not published)
 scripts/             # Utility scripts (CV markdown-to-JSON converter)
 markdown_generator/  # Helper scripts for generating markdown files
 stock-correlation.disabled/ # Stock & ETF correlation checker (disabled; excluded from the build)
@@ -89,7 +90,7 @@ The theme's sample posts, publications, talks, teaching pages and demo pages wer
 - `seo_title` overrides the browser-tab/search title when the visible heading (`title`) is a sentence, e.g. the portfolio.
 - `images/og-card.png` (1200×630, `og_image` in `_config.yml`) is the link-preview image; the start page `index.html` sets its own Open Graph tags.
 - MathJax is only loaded on pages with `math: true`.
-- Repo-only files (CLAUDE.md, README.md, scripts, bin, the trip apps' `tools/`) are listed in `exclude` so they are not published; add new tooling there too.
+- Repo-only files (CLAUDE.md, README.md, docs, scripts, bin, the trip apps' `tools/`) are listed in `exclude` so they are not published; add new tooling there too.
 
 ### Pages
 
@@ -110,6 +111,7 @@ Triggers on push to `master`:
 - **Commit style**: Use conventional commit prefixes — `feat:`, `fix:`, `chore:`, `docs:` — followed by a concise description. Include scope in parentheses when relevant, e.g., `fix(learn-german): ...`
 - **Disabled features**: Append `.disabled` to filenames in `_pages/` or rename directories with a `.disabled` suffix (e.g., `some-page.md.disabled`). `stock-correlation.disabled/` is disabled (listed in `exclude` in `_config.yml` so Jekyll does not copy it)
 - **No tests**: There is no test suite for the Jekyll site. Before shipping a change, use the `verify` skill (`.claude/skills/verify/`): it builds the site and checks every page in a browser
+- **Design**: Read `docs/DESIGN.md` before adding or restyling a page or writing site text, and update it when the design changes on purpose
 - **No linter/formatter**: No configured linting or formatting tools
 - **Sensitive data**: Do not commit personal email, API keys, or tracking IDs. These fields are intentionally left blank in `_config.yml`
 - **learn-german app**: Treat as a pre-built artifact. Do not modify generated files in `learn-german/_expo/`; source changes are made externally. To disable it, rename to `learn-german.disabled/` and remove its build wiring (the `_expo` copy step in `jekyll.yml`, the `_config.yml` include, and the `/learn-german` SPA redirect in `404.html`)

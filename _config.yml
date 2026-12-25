@@ -195,6 +195,7 @@ exclude:
   - README.md
   - ROADMAP.md
   - docker-compose.yaml
+  - docs
   - _config_docker.yml
   - bin
   - scripts
