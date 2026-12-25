@@ -91,6 +91,10 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* Blocks waiting for their scroll-in animation sit off to the side; without
+   this, phones lay the whole page out wider than the screen */
+main { overflow-x: clip; }
+
 h1, h2, h3, .brand {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
