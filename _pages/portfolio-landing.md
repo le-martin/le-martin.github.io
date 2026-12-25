@@ -8,7 +8,7 @@ author_profile: true
 
 My research uses multi-armed bandits to choose transmission rates in Wi-Fi networks. I write the Python software and build the testbeds to evaluate these algorithms on real IEEE 802.11 hardware.
 
-I'm looking for a job in wireless systems or research software engineering, based in Dresden. [Message me on LinkedIn](https://linkedin.com/in/martinle92).
+I'm looking for a job in wireless systems or research software engineering. [Message me on LinkedIn](https://linkedin.com/in/martinle92).
 
 ## About me
 
