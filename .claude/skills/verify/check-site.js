@@ -66,6 +66,8 @@ function pages(dir) {
       page.on("requestfailed", (r) => { const u = new URL(r.url()); if (u.origin !== ORIGIN && /^http/.test(u.protocol)) external.add(u.host); });
       await page.goto(ORIGIN + url, { waitUntil: "domcontentloaded", timeout: 20000 });
       await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
+      // apps that draw themselves with a script can need longer than the network does
+      await page.waitForFunction(() => document.body && document.body.innerText.trim(), null, { timeout: 8000 }).catch(() => {});
       const r = await page.evaluate(() => {
         const de = document.documentElement, vw = de.clientWidth;
         const wide = [...document.querySelectorAll("body *")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.right > vw + 1; })
