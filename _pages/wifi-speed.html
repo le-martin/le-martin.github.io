@@ -1,0 +1,194 @@
+---
+layout: none
+permalink: /wifi-speed/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Wi-Fi router can learn the right speed - Martin Le</title>
+<meta name="description" content="An interactive explainer: how a Wi-Fi router can learn the right speed with multi-armed bandits, and what WiFi-CUTS measured on real hardware.">
+<meta name="theme-color" content="#EAE6DC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A201E" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://le-martin.github.io/wifi-speed/">
+<meta property="og:site_name" content="Martin Le">
+<meta property="og:title" content="How a Wi-Fi router can learn the right speed">
+<meta property="og:description" content="An interactive explainer: how a Wi-Fi router can learn the right speed with multi-armed bandits, and what WiFi-CUTS measured on real hardware.">
+<meta property="og:url" content="https://le-martin.github.io/wifi-speed/">
+<meta property="og:image" content="https://le-martin.github.io/images/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#EAE6DC,#1A201E);--deep:light-dark(#E1DCCC,#232B28);--ink:light-dark(#21241F,#E4E1D6);--soft:light-dark(#5B5F52,#A9AC9E);--teal:light-dark(#1F6F63,#6FC2B2);--teal-deep:light-dark(#154C43,#9FD9CC);--rule:light-dark(#C7C0AC,#36403C);--strong:light-dark(#B4AC92,#4A5550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Work Sans",-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1140px;margin:auto;padding:clamp(28px,4vw,56px) clamp(16px,4vw,48px) 48px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:400;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}h3{font-size:1.3rem}
+p{margin:.6em 0 0;max-width:44rem}.soft{color:var(--soft)}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--teal-deep)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+nav{max-width:1140px;margin:auto;padding:14px clamp(16px,4vw,48px) 0;display:flex;align-items:center;gap:28px}nav a{color:var(--soft);text-decoration:none;font-size:.95rem;padding:10px 0}nav a:first-child{font:500 1.3rem Newsreader,Georgia,serif;color:var(--ink)}nav a:hover{color:var(--teal-deep)}
+section{margin-top:clamp(44px,6vw,76px);padding-top:28px;border-top:1px solid var(--rule)}
+.controls{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;margin:24px 0 20px}
+.controls>div{flex:1 1 240px}label,legend{font-weight:500;padding:0}fieldset{border:0;margin:0;padding:0;flex:2 1 500px}
+.ends{display:flex;justify-content:space-between;font-size:.875rem;color:var(--soft)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--teal);display:block}
+.pick{display:flex;flex-wrap:wrap;gap:0 18px}.pick label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400;cursor:pointer}
+.pick input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+button{font:500 16px "Work Sans",sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);cursor:pointer}button:hover{border-color:var(--teal);color:var(--teal-deep)}
+.lab{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 28px}
+figure{margin:0}.lab h3{font:500 .95rem/1.4 "Work Sans",sans-serif;letter-spacing:0;min-height:2.8em;display:flex;align-items:end;padding-bottom:8px}
+#trace{display:block;width:100%;height:330px;overflow:visible}#trace text{font:13px "Work Sans",sans-serif;fill:var(--soft)}
+.row{height:33px;display:grid;grid-template-columns:minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:.875rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.row b{display:none;font-weight:400}.row i{display:block;height:15px;position:relative}
+.row s,.row u{position:absolute;inset:0 auto 0 0;text-decoration:none}.row s{background:var(--strong);opacity:.45}.row u{background:var(--ink);opacity:.55}
+.row.best{color:var(--ink);font-weight:600}.row.best u{background:var(--teal);opacity:1}
+#result{font-size:1.1rem;margin-top:16px;min-height:3.2em}#result strong{font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}.three svg{display:block;width:100%;height:auto;margin:0 0 16px}.three text{font:14px "Work Sans",sans-serif;fill:currentColor}
+.score{margin-top:24px;max-width:760px;min-height:174px}.score div{margin-top:14px}.score span{display:flex;justify-content:space-between;gap:16px}.score i{display:block;height:14px;margin-top:4px;background:var(--strong)}.score .me i{background:var(--teal)}.score .me{font-weight:600}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0 0}dt{font:400 clamp(2.4rem,6vw,3.8rem)/1 Newsreader,Georgia,serif;color:var(--teal)}dd{margin:10px 0 0}
+ul{padding-left:1.2em;max-width:44rem}li{margin-top:.4em}
+@media(max-width:760px){.lab,.three,dl{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.2em minmax(0,1fr) 3em;height:30px}.row b{display:block;text-align:right}.lab h3{min-height:0}.lab figure+figure{margin-top:28px}.three svg{max-width:340px}}
+</style>
+<script>
+  /* Same saved light/dark choice as the rest of the site */
+  try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}
+</script>
+</head>
+<body>
+<nav aria-label="Site"><a href="/">Martin Le</a><a href="/portfolio/">Portfolio</a></nav>
+<main>
+<h1>How a Wi-Fi router can learn the right speed</h1>
+<p>Your router can send each packet of data at different speeds. Go too fast and packets get lost. Go too slow and time is wasted. Nobody tells the router which speed is right, so it has to try. My research is about trying well.</p>
+
+<div class="controls">
+  <div><label for="signal">Signal strength</label><input type="range" id="signal" min="9" max="36" step="1" value="21"><div class="ends"><span>Weak</span><span>Strong</span></div></div>
+  <fieldset><legend>How the router chooses</legend><div class="pick" id="pick">
+    <label><input type="radio" name="how" value="near" id="how-near" checked>Compare neighbours</label>
+    <label><input type="radio" name="how" value="all" id="how-all">Consider every speed</label>
+    <label><input type="radio" name="how" value="max" id="how-max">Always the fastest</label></div></fieldset>
+  <button id="again" type="button">Run again</button>
+</div>
+
+<div class="lab">
+  <figure><h3>Speed chosen for each of 240 packets, in Mbit/s</h3><svg id="trace" role="img" aria-label="Step line of the speed chosen for each packet"></svg></figure>
+  <figure><h3>Data that arrives, and share of packets. The router can’t see this</h3><div id="bars"></div></figure>
+</div>
+<p id="result" aria-live="polite"></p>
+<p class="soft">A simplified model that runs in your browser, not measured data. Every packet takes the same time, and the signal stays constant.</p>
+
+<section>
+<h2>The fastest speed is often the wrong one</h2>
+<p>A faster speed packs more data into the same radio signal, which makes the signal easier to misread. What counts is the speed multiplied by the chance that the packet arrives.</p>
+<p>In the model above, the pale bar is the speed on paper and the solid bar is what arrives. Move the signal slider and the best speed moves with it. In a real home it also changes when you walk around or a neighbour’s network gets busy.</p>
+</section>
+
+<section>
+<h2>Three ideas that make the search quick</h2>
+<div class="three">
+<div><svg viewBox="0 0 320 170" role="img" aria-label="Three speeds with a range of guesses each. The little-tested speed has the widest range."><g stroke="var(--rule)"><path d="M20 135H300"/></g><g fill="var(--strong)" opacity=".6"><path d="M25 135C45 135 48 40 60 40S75 135 95 135Z"/><path d="M225 135C245 135 248 60 260 60S275 135 295 135Z"/></g><path d="M95 135C120 135 135 95 160 95S200 135 225 135Z" fill="var(--teal)"/><text x="60" y="157" text-anchor="middle">tried often</text><text x="160" y="157" text-anchor="middle">tried twice</text><text x="260" y="157" text-anchor="middle">tried often</text></svg>
+<h3>Try what you’re unsure about</h3><p>This is the “multi-armed bandit” problem, named after slot machines: which one do you play when you don’t know the odds? With Thompson sampling, the router keeps a range of guesses for every speed. It draws one guess per speed and uses the best. Little-tested speeds have wide ranges, so they still get a turn.</p></div>
+<div><svg viewBox="0 0 320 170" role="img" aria-label="Example of one list used for 50 milliseconds. Of 10 packets, 4 arrive at the first speed. The other 6 go to the second speed, where 5 arrive. The last one arrives at the third speed."><g fill="none" stroke="currentColor"><rect x="10" y="8" width="128" height="32"/><rect x="10" y="56" width="128" height="32"/><rect x="10" y="104" width="128" height="32"/></g><g fill="none" stroke="var(--teal)" stroke-width="2"><path d="M74 40V54M69 49l5 6 5-6M74 88V102M69 97l5 6 5-6"/></g><text x="22" y="29">1st: 325 Mbit/s</text><text x="22" y="77">2nd: 260 Mbit/s</text><text x="22" y="125">3rd: 195 Mbit/s</text><text x="150" y="29">4 of 10 arrive</text><text x="150" y="77">5 of the other 6</text><text x="150" y="125">the last 1</text><text x="10" y="160">Example: one list, kept for 50 ms</text></svg>
+<h3>Always have a plan B</h3><p>A classical bandit picks one speed. A “cascaded” bandit picks a list: a first choice and its backups. We keep each list for 50 milliseconds. Every packet starts with the first speed. If that fails, it moves down the list until it arrives or the list ends.</p><p>So a bad first choice does less harm, and the router learns about several speeds at once.</p></div>
+<div><svg viewBox="0 0 320 170" role="img" aria-label="Grid of speeds with MCS index across and channel width upwards. The current favourite is in the middle. Speeds one and two steps away are marked, the rest are left out."><g stroke="var(--strong)"><path d="M80 20H300"/><path d="M80 62H300"/><path d="M80 104H300"/><path d="M80 20V104"/><path d="M124 20V104"/><path d="M168 20V104"/><path d="M212 20V104"/><path d="M256 20V104"/><path d="M300 20V104"/></g><circle cx="80" cy="20" r="6" fill="var(--strong)"/><circle cx="124" cy="20" r="6" fill="var(--strong)"/><circle cx="168" cy="20" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/><text x="168" y="25" text-anchor="middle">2</text><circle cx="212" cy="20" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="212" y="25" text-anchor="middle">1</text><circle cx="256" cy="20" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/><text x="256" y="25" text-anchor="middle">2</text><circle cx="300" cy="20" r="6" fill="var(--strong)"/><circle cx="80" cy="62" r="6" fill="var(--strong)"/><circle cx="124" cy="62" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/><text x="124" y="67" text-anchor="middle">2</text><circle cx="168" cy="62" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="168" y="67" text-anchor="middle">1</text><circle cx="212" cy="62" r="15" fill="var(--teal)"/><path d="M206 62l4 5 8-10" fill="none" stroke="var(--paper)" stroke-width="2.5"/><circle cx="256" cy="62" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="256" y="67" text-anchor="middle">1</text><circle cx="300" cy="62" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/><text x="300" y="67" text-anchor="middle">2</text><circle cx="80" cy="104" r="6" fill="var(--strong)"/><circle cx="124" cy="104" r="6" fill="var(--strong)"/><circle cx="168" cy="104" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/><text x="168" y="109" text-anchor="middle">2</text><circle cx="212" cy="104" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="212" y="109" text-anchor="middle">1</text><circle cx="256" cy="104" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/><text x="256" y="109" text-anchor="middle">2</text><circle cx="300" cy="104" r="6" fill="var(--strong)"/><text x="0" y="25">80 MHz</text><text x="0" y="67">40 MHz</text><text x="0" y="109">20 MHz</text><text x="190" y="140" text-anchor="middle">MCS index</text><text x="0" y="164">Two of four settings, steps numbered</text></svg>
+<h3>Look only nearby</h3><p>A Wi-Fi speed is a mix of settings: the MCS index (how densely data is packed), the channel width, the guard interval (a short pause between symbols) and the number of parallel streams. Changing one setting by one step leads to a neighbouring speed, so all speeds together form a grid.</p><p>The router starts from its current favourite, the “leader”, and only considers it and the speeds within a few steps. The longer its list, the further it looks: two steps for a list of two speeds. This works because from any speed, there is usually a better one next door until the best is reached. Researchers call this “unimodal”.</p></div>
+</div>
+<p style="margin-top:28px">WiFi-CUTS, the main algorithm of my PhD, combines all three: <strong>C</strong>ascaded <strong>U</strong>nimodal <strong>T</strong>hompson <strong>S</strong>ampling.</p>
+</section>
+
+<section>
+<h2>Looking next door usually pays off</h2>
+<p>The same three choices from the model at your signal setting, averaged over 300 runs. 100% would mean knowing the best speed from the start. With a very strong signal, considering every speed can win: the best speed is then at the top, and the neighbour method starts lower and has to walk up.</p>
+<div class="score" id="score"></div>
+<p class="soft">The model shows the first and third ideas, without the plan B list. Its ten speeds differ only in the MCS index, so the grid is a single line. It picks one speed for each packet and looks one step away, while WiFi-CUTS picks a list for every 50 milliseconds.</p>
+</section>
+
+<section>
+<h2>On real routers</h2>
+<p>We tested WiFi-CUTS on real 802.11ac (Wi-Fi 5) hardware against Minstrel-HT, the method Linux uses by default.</p>
+<dl>
+<div><dt>+15%</dt><dd>data throughput on average in shielded boxes with a medium or strong signal. The gain ranged from 7% to 37%.</dd></div>
+<div><dt>+18%</dt><dd>or more over the air, outside the shielded box.</dd></div>
+<div><dt>+56%</dt><dd>or more in the first 0.7 seconds, when the router knows the least.</dd></div>
+</dl>
+</section>
+
+<section>
+<h2>Read more</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/TCOMM.2025.3628731">WiFi-CUTS: Rate Adaptation With Cascaded Unimodal Multi-Armed Bandits in IEEE 802.11ac Testbed Experiments</a>, IEEE Transactions on Communications, 2026. With B. Peng and E. A. Jorswieck.</li>
+<li><a href="https://doi.org/10.1109/CQR62340.2024.10705888">Multi-Armed Bandits in IEEE 802.11ac: Efficient Algorithms and Testbed Experiments</a>, IEEE CQR 2024.</li>
+<li><a href="/portfolio/">Martin Le’s portfolio</a></li>
+</ul>
+</section>
+</main>
+<script>
+{
+// 802.11ac, 80 MHz, one stream, short guard interval. Thresholds (dB) are rough textbook-style values.
+const RATE=[32.5,65,97.5,130,195,260,292.5,325,390,433.3], NEED=[2,5,9,11,15,18,20,25,29,31], N=240, K=RATE.length;
+const $=i=>document.getElementById(i);
+const chance=db=>NEED.map(t=>1/(1+Math.exp(-(db-t)*1.1)));
+const norm=()=>{const u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const gamma=a=>{const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){const x=norm(),v=(1+c*x)**3;if(v>0&&Math.log(1-Math.random())<x*x/2+d-d*v+d*Math.log(v))return d*v}};
+const beta=(a,b)=>{const x=gamma(a);return x/(x+gamma(b))};
+const argmax=(ids,f)=>{let b=ids[0],m=-1;for(const i of ids){const x=f(i);if(x>m){m=x;b=i}}return b};
+const ALL=RATE.map((_,i)=>i);
+function run(how,p){
+  const a=Array(K).fill(1),b=Array(K).fill(1),out=[];
+  for(let n=0;n<N;n++){
+    let k=K-1;
+    if(how!=='max'){
+      let ids=ALL;
+      if(how==='near'){const top=argmax(ALL,i=>a[i]+b[i]>2?RATE[i]*a[i]/(a[i]+b[i]):(n?-1:i===4?1:0));ids=[top-1,top,top+1].filter(i=>i>=0&&i<K)}
+      k=argmax(ids,i=>RATE[i]*beta(a[i],b[i]));
+    }
+    const ok=Math.random()<p[k];ok?a[k]++:b[k]++;out.push([k,ok]);
+  }
+  return out;
+}
+const got=(r,p)=>r.reduce((s,[k])=>s+RATE[k]*p[k],0)/N;
+let p,best,seq,raf;
+const how=()=>document.querySelector('[name=how]:checked').value;
+function bars(){
+  $('bars').innerHTML=ALL.slice().reverse().map(i=>`<div class="row${i===best?' best':''}"><b>${Math.round(RATE[i])}</b><i><s style="width:${RATE[i]/4.333}%"></s><u style="width:${RATE[i]*p[i]/4.333}%"></u></i><span>${Math.round(p[i]*100)}%</span></div>`).join('');
+}
+function draw(upto=N){
+  const s=$('trace'),W=s.clientWidth,H=330,h=33,L=44,R=8,x=n=>L+(W-L-R)*n/N,y=k=>H-h/2-k*h;
+  let d='',lost='';
+  for(let n=0;n<upto;n++){const [k,ok]=seq[n];d+=(n?'H'+x(n).toFixed(1)+'V':'M'+x(0)+' ')+y(k);if(!ok)lost+=`<circle cx="${x(n+.5).toFixed(1)}" cy="${y(k)}" r="3"/>`}
+  d+='H'+x(upto).toFixed(1);
+  const by=y(best),ly=best===K-1?by+18:by-8;
+  s.innerHTML=ALL.map(k=>`<path d="M${L} ${y(k)}H${W-R}" stroke="var(--rule)"/><text x="${L-10}" y="${y(k)+4}" text-anchor="end">${Math.round(RATE[k])}</text>`).join('')+
+   `<path d="M${L} ${by}H${W-R}" stroke="var(--teal)" stroke-width="13" opacity=".2"/><path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/><g fill="var(--ink)">${lost}</g>`;
+}
+function say(){
+  const hit=Math.round(100*seq.filter(q=>q[0]===best).length/N),miss=seq.filter(q=>!q[1]).length;
+  $('result').innerHTML=`Best speed here: <strong>${Math.round(RATE[best])} Mbit/s</strong> (shaded). The router used it for <strong>${hit}%</strong> of its packets. <strong>${miss}</strong> of ${N} packets were lost (dots).`;
+}
+function score(){
+  const top=RATE[best]*p[best],names={near:'Compare neighbours',all:'Consider every speed',max:'Always the fastest'};
+  $('score').innerHTML=Object.keys(names).map(h=>{let t=0;for(let i=0;i<300;i++)t+=got(run(h,p),p);const v=Math.round(100*t/300/top);return `<div class="${h==='near'?'me':''}"><span><span>${names[h]}</span><span>${v}%</span></span><i style="width:${Math.max(v,.5)}%"></i></div>`}).join('');
+}
+function start(move){
+  p=chance(+$('signal').value);best=argmax(ALL,i=>RATE[i]*p[i]);seq=run(how(),p);
+  $('signal').setAttribute('aria-valuetext',`${$('signal').value} dB, best speed ${Math.round(RATE[best])} megabits per second`);
+  bars();say();cancelAnimationFrame(raf);
+  if(!move||matchMedia('(prefers-reduced-motion:reduce)').matches)return draw();
+  const t0=performance.now(),step=t=>{const f=Math.min(1,Math.max(0,t-t0)/1800);draw(Math.max(1,Math.round(f*N)));if(f<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+}
+let wait;
+$('signal').addEventListener('input',()=>{start();clearTimeout(wait);wait=setTimeout(score,150)});
+$('pick').addEventListener('change',()=>start(true));$('again').addEventListener('click',()=>start(true));
+start();requestAnimationFrame(()=>setTimeout(score,50)); // 900 runs: after the first paint, so the text shows right away
+const ro=new ResizeObserver(()=>draw());ro.observe($('trace').parentNode);
+}
+</script>
+</body>
+</html>

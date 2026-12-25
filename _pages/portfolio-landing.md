@@ -34,7 +34,7 @@ Python tools to configure and monitor Wi-Fi systems, run experiments unattended,
 
 *2026, IEEE Transactions on Communications, vol. 74. Journal paper.*
 
-Rate adaptation with cascaded unimodal multi-armed bandits, evaluated in an IEEE 802.11ac testbed. This is the core algorithmic contribution of my PhD. [Read the paper](https://doi.org/10.1109/TCOMM.2025.3628731)
+Rate adaptation with cascaded unimodal multi-armed bandits, evaluated in an IEEE 802.11ac testbed. This is the core algorithmic contribution of my PhD. [Read the paper](https://doi.org/10.1109/TCOMM.2025.3628731) or [try the interactive explainer](/wifi-speed/)
 
 ### Wireless Wanderlust
 
