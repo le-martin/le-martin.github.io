@@ -1,0 +1,22 @@
+---
+permalink: /learned/
+title: "Things I learned"
+description: "Things Martin Le learned and posts worth reading, on software, money and whatever else came up."
+author_profile: true
+---
+
+<p>Posts worth reading and things I picked up along the way, newest first.</p>
+
+<ul class="learned">
+{% for entry in site.data.learned %}
+  <li>
+    <h2>{% if entry.url %}<a href="{{ entry.url | escape }}" rel="noopener">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h2>
+    {% if entry.learned %}<div class="learned__note">{{ entry.learned | markdownify }}</div>{% endif %}
+    <p class="learned__meta">
+      {% if entry.by %}<span>{{ entry.by | escape }}</span>{% endif %}
+      {% if entry.topic %}<span>{{ entry.topic | escape }}</span>{% endif %}
+      {% if entry.date %}<time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%B %-d, %Y" }}</time>{% endif %}
+    </p>
+  </li>
+{% endfor %}
+</ul>

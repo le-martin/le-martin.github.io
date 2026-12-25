@@ -17,6 +17,9 @@ main:
   - title: "PhD activities"
     url: /phd/
 
+  - title: "Things I learned"
+    url: /learned/
+
 #  - title: "Publications"
 #    url: /publications/
 #

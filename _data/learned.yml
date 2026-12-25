@@ -1,0 +1,23 @@
+# Entries of the "Things I learned" page (/learned/), shown in this order.
+# Add new entries at the top. Only `title` is required.
+#
+# - title: "Title of the post, or the thing you learned"
+#   url: https://example.com/post        # leave out for a plain note without a link
+#   by: Author or site
+#   date: 2026-12-25                      # the day you added it
+#   topic: AI & coding
+#   learned: "What you took from it, in a sentence or two. Markdown works."
+
+- title: "How I use Claude Code today"
+  url: https://x.com/bcherny/status/2135821781680509089
+  by: Boris Cherny
+  date: 2026-12-25
+  topic: AI & coding
+  learned: "I want to use AI more efficiently and learn what it can do to improve my work. As a beginner with these tools, I'm going to try all 12 tips from this thread and see how they work for me."
+
+- title: "1997 was a dark year for my father"
+  url: https://thewokesalaryman.com/2020/06/19/1997-was-a-dark-year-for-my-father/
+  by: The Woke Salaryman
+  date: 2026-12-25
+  topic: Money & society
+  learned: "Very emotional and motivating. A reminder of the things everyone should keep in mind to focus on what's essential."
