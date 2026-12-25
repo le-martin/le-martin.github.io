@@ -10,7 +10,8 @@
 #   updated: 2026-12-25                   # the day you last updated it
 
 - title: "Machine Learning Fundamentals"
+  url: https://www.deeplearning.ai/specializations/machine-learning
   by: Andrew Ng
   status: In progress
-  progress: "Week 1 done. In week 2, the last part I finished was *Vectorization part 2*."
+  progress: "Week 1 done. In week 2, the last part I finished was *Vectorization part 2*. So far I revised the basics of machine learning, gradient descent and vectorization."
   updated: 2026-12-25
