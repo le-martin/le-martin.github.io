@@ -68,7 +68,8 @@ function pages(dir) {
       await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
       const r = await page.evaluate(() => {
         const de = document.documentElement, vw = de.clientWidth;
-        const wide = [...document.querySelectorAll("body *")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.right > vw + 1; });
+        const wide = [...document.querySelectorAll("body *")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.right > vw + 1; })
+          .filter((e) => { for (; e; e = e.parentElement) if (getComputedStyle(e).position === "fixed") return false; return true; }); // fixed boxes do not widen the page
         return {
           final: location.href, text: document.body.innerText.trim().length, title: document.title,
           over: de.scrollWidth - vw, culprit: wide.length ? wide[0].tagName.toLowerCase() + "." + [...wide[0].classList].join(".") : "",
