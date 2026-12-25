@@ -11,7 +11,7 @@ Personal academic website for Martin Le (Ph.D. Candidate @ TU Braunschweig), hos
 - **CSS**: Sass/SCSS (`_sass/` directory), compiled with Jekyll
 - **JS**: jQuery + plugins, bundled via uglify-js (`npm run build:js`)
 - **Learn German app**: Expo/React Native for Web SPA, pre-built and served as static files under `/learn-german/`
-- **CI/CD**: GitHub Actions (`.github/workflows/jekyll.yml`) — builds and deploys on push to `master`
+- **CI/CD**: GitHub Actions (`.github/workflows/jekyll.yml`) — builds and deploys on push to `master`; `check.yml` checks every pull request
 
 ## Repository Structure
 
@@ -110,6 +110,9 @@ Triggers on push to `master`:
 2. Builds Jekyll site (`bundle exec jekyll build`)
 3. Copies `learn-german/_expo/` into the build output
 4. Deploys to GitHub Pages
+
+### Check (`check.yml`)
+Runs on every pull request to `master` and publishes nothing: builds the site the same way, runs the trip apps' checks and `.claude/skills/verify/check-site.js`, and keeps the screenshots for 7 days. If you change the build steps in `jekyll.yml`, change them here too.
 
 ## Conventions for AI Assistants
 
