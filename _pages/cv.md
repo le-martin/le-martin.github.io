@@ -14,6 +14,8 @@ redirect_from:
 
 **Wireless Systems Researcher \| Research Software Engineer \| Doctoral Candidate**
 
+Open to new roles in wireless systems and research software engineering. Contact me on [LinkedIn](https://linkedin.com/in/martinle92).
+
 Dresden, Germany  
 LinkedIn: <https://linkedin.com/in/martinle92>  
 GitHub: <https://github.com/le-martin>  

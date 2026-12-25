@@ -8,6 +8,8 @@ author_profile: true
 
 My research uses multi-armed bandits to choose transmission rates in Wi-Fi networks. I write the Python software and build the testbeds to evaluate these algorithms on real IEEE 802.11 hardware.
 
+I'm looking for a job in wireless systems or research software engineering, based in Dresden. [Message me on LinkedIn](https://linkedin.com/in/martinle92).
+
 ## About me
 
 I'm an Information Systems Engineering graduate and PhD candidate working on wireless systems and machine learning. From 2019 to 2025, I worked as a research associate at Technische Universität Braunschweig.
@@ -124,4 +126,4 @@ Thesis: *"Wi-Fi Interference Management: Periodic Remote Selection of Least Inte
 
 ## Contact
 
-You can reach me on [LinkedIn](https://linkedin.com/in/martinle92). My [PhD site](/phd/) has more detail about the research.
+I'm open to new roles. You can reach me on [LinkedIn](https://linkedin.com/in/martinle92). My [PhD site](/phd/) has more detail about the research.
