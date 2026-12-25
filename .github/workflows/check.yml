@@ -1,0 +1,59 @@
+# Checks a pull request before it is merged: builds the site the way jekyll.yml
+# does and opens every page in a browser. It changes and publishes nothing.
+name: Check pull request
+
+on:
+  pull_request:
+    branches: ["master"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04 # same as jekyll.yml, see the note there
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history for the git-based "Last updated" date
+          persist-credentials: false
+      - name: Setup Ruby
+        # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
+        uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+          cache-version: 0
+      - name: Build with Jekyll
+        run: |
+          bundle exec jekyll build
+          mkdir -p _site/learn-german/_expo
+          cp -R learn-german/_expo/* _site/learn-german/_expo/
+        env:
+          JEKYLL_ENV: production
+      - name: Check the trip apps' texts
+        run: |
+          for app in ausflug-*/; do
+            echo "$app"
+            (cd "$app" && node tools/check-i18n.js)
+          done
+          cd ausflug-prag && node tools/check-journey.js
+      - name: Install the browser
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1
+          npx playwright install --with-deps --only-shell chromium
+      - name: Open every page on phone and desktop
+        run: node .claude/skills/verify/check-site.js --shots screenshots
+      - name: Keep the screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
+          retention-days: 7
