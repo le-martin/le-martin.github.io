@@ -68,6 +68,10 @@ function pages(dir) {
       await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
       // apps that draw themselves with a script can need longer than the network does
       await page.waitForFunction(() => document.body && document.body.innerText.trim(), null, { timeout: 8000 }).catch(() => {});
+      // pictures further down load only on scrolling: load them now, or a broken one goes unnoticed
+      await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = "eager"; }));
+      await page.waitForFunction(() => [...document.images].every((i) => i.complete || !i.src.startsWith(location.origin)), null, { timeout: 8000 })
+        .catch(() => bad("some pictures did not finish loading"));
       const r = await page.evaluate(() => {
         const de = document.documentElement, vw = de.clientWidth;
         const wide = [...document.querySelectorAll("body *")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.right > vw + 1; })
