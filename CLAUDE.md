@@ -92,6 +92,12 @@ The theme's sample posts, publications, talks, teaching pages and demo pages wer
 - MathJax is only loaded on pages with `math: true`.
 - Repo-only files (CLAUDE.md, README.md, docs, scripts, bin, the trip apps' `tools/`) are listed in `exclude` so they are not published; add new tooling there too.
 
+### Speed
+
+- Goal: the main pages show their text within 1 second on a phone with 4G.
+- Font Awesome is served as two small fonts holding only the icons the templates use (`scripts/subset_icons.py`, output in `_sass/layout/_icons.scss`). Other icons still work but make the browser load the full fonts, so rerun the script after adding icons.
+- Save pictures at the size they are shown (at most about 2100px wide) as WebP.
+
 ### Pages
 
 Static pages live in `_pages/` — disable a page by appending `.disabled` to the filename.
