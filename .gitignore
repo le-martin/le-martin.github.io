@@ -18,7 +18,8 @@ package-lock.json
 
 # Ignore OS and editor specific files
 .DS_Store
-.claude/
+.claude/*
+!.claude/skills/
 
 # Ignore IDE specific directories
 .vscode/
