@@ -46,6 +46,7 @@ bin/                 # Bundler binstubs
 
 - **`_config.yml`**: Central config — site metadata, author info, collection defaults, plugin list, permalink structure (`/phd/:categories/:title/`)
 - **`_data/navigation.yml`**: Header navigation links (most are currently commented out)
+- **`_data/learning.yml`**: Courses in progress, shown under "Currently learning" on `/learned/`. Update `progress` and `updated` when the owner reports progress; only write what they said
 - **`_data/learned.yml`**: Entries of the "Things I learned" page (`/learned/`), shown in file order: add new ones at the top. `learned` is the owner's own takeaway: never invent it, leave it out if not given
 - **Collections**: Posts, publications, talks, teaching (some collections are commented out in `_config.yml`)
 - **Plugins**: jekyll-feed, jekyll-sitemap, jekyll-redirect-from, jemoji

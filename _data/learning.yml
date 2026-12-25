@@ -1,0 +1,16 @@
+# Courses and other things I'm working through, shown under "Currently learning"
+# on /learned/. Update `progress` and `updated` as you go; set `status` to
+# finished when done. Only `title` is required.
+#
+# - title: "Name of the course, book or project"
+#   url: https://example.com/course        # leave out if there is none
+#   by: Teacher, author or platform
+#   status: In progress                   # In progress / Paused / Finished
+#   progress: "Where you are, in a sentence. Markdown works."
+#   updated: 2026-12-25                   # the day you last updated it
+
+- title: "Machine Learning Fundamentals"
+  by: Andrew Ng
+  status: In progress
+  progress: "Week 1 done. In week 2, the last part I finished was *Vectorization part 2*."
+  updated: 2026-12-25
