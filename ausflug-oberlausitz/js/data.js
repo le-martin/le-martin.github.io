@@ -40,6 +40,10 @@
   function photo(file) {
     return { src: commons(file), credit: commonsPage(file) };
   }
+  // Lokal gespeichertes Foto (images/<id>.webp, 960 × 600); Quellen auch in images/credits.json
+  function localPhoto(id, credit, author, license, licenseUrl) {
+    return { src: "images/" + id + ".webp", credit: credit, author: author, license: license, licenseUrl: licenseUrl };
+  }
 
   var TRIP_DATE = "2026-09-25";
   var CHECKED_AT = "25.09.2026";
@@ -111,7 +115,7 @@
     // ---------- Löbau
     {
       id: "lb-altmarkt", gmaps: "Altmarkt Löbau", city: "loebau", name: "Altmarkt & Historisches Rathaus", lat: 51.09700, lon: 14.66900,
-      photo: photo("Löbau, Rathaus.jpg"),
+      photo: localPhoto("lb-altmarkt", "https://commons.wikimedia.org/wiki/File:L%C3%B6bau_-_Altmarkt_-_Rathaus_01_ies.jpg", "Frank Vincentz", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"),
       text: "Der Altmarkt ist das barocke Herz Löbaus. Das Rathaus wurde 1711–1714 vom Zittauer Baumeister Prescher wieder aufgebaut und beherbergt eine der ursprünglich 14 Löbauer „Fleischbänke“; am Turm hängt eine Mondphasenuhr.",
       why: "Ein geschlossenes barockes Marktplatz-Ensemble – das „Wohnzimmer“ der Stadt und guter Startpunkt für den Rundgang.",
       duration: "15–20 Min.", walkFrom: { label: "vom Bahnhof", text: "ca. 0,5 km · 6 Min." },
@@ -128,7 +132,7 @@
     },
     {
       id: "lb-schminke", gmaps: "Haus Schminke, Kirschallee 1b, 02708 Löbau", city: "loebau", name: "Haus Schminke", lat: 51.09300, lon: 14.68100,
-      photo: photo("Haus Schminke Löbau.jpg"),
+      photo: localPhoto("lb-schminke", "https://commons.wikimedia.org/wiki/File:Haus_Schminke_in_L%C3%B6bau,_Sachsen_-_Au%C3%9Fenansicht_02.jpg", "JensKunstfreund", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"),
       text: "Wohnhaus des Nudelfabrikanten Fritz Schminke, 1930–1933 von Hans Scharoun erbaut – ein Hauptwerk der klassischen Moderne. Es gilt neben Villa Tugendhat, Villa Savoye und Fallingwater als eines der vier bedeutendsten modernen Wohnhäuser weltweit.",
       why: "Weltweit ikonische Architektur der Moderne – für Architekturinteressierte der eigentliche Grund, in Löbau auszusteigen.",
       duration: "45–60 Min. (nur mit früherer Ankunft)", walkFrom: { label: "vom Bahnhof", text: "ca. 0,9 km · 12 Min." },
@@ -187,7 +191,7 @@
   var optionalSights = [
     {
       id: "lb-turm", gmaps: "König-Friedrich-August-Turm Löbau", city: "loebau", name: "König-Friedrich-August-Turm (Löbauer Berg)", lat: 51.09110, lon: 14.69280, optional: true,
-      photo: photo("Loebau Koenig-Friedrich-August-Turm.jpg"),
+      photo: localPhoto("lb-turm", "https://commons.wikimedia.org/wiki/File:King-Friedrich-August-Tower_DSCF0034.JPG", "Hedwig Storch", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"),
       text: "Der 28 m hohe Aussichtsturm auf dem Löbauer Berg (447,9 m) wurde 1854 aus rund 1000 gusseisernen Teilen errichtet und gilt als einziger erhaltener vollständig gusseiserner Aussichtsturm.",
       why: "Einzigartiges technisches Denkmal mit Rundblick über die Oberlausitz bis ins Zittauer, Iser- und Riesengebirge – und in der Sommersaison bis in den Abend geöffnet, also das beste späte-Nachmittags-Ziel.",
       duration: "60–90 Min. inkl. Aufstieg", walkFrom: { label: "vom Bahnhof", text: "ca. 2,5 km bergauf · 40–50 Min. (oder per Taxi)" },

@@ -1,0 +1,35 @@
+{
+  "lb-altmarkt": {
+    "src": "images/lb-altmarkt.webp",
+    "credit": "https://commons.wikimedia.org/wiki/File:L%C3%B6bau_-_Altmarkt_-_Rathaus_01_ies.jpg",
+    "author": "Frank Vincentz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "File:Löbau - Altmarkt - Rathaus 01 ies.jpg",
+    "width": 960,
+    "height": 600,
+    "changes": "Resized Wikimedia thumbnail, cropped to 16:10 and converted to WebP."
+  },
+  "lb-schminke": {
+    "src": "images/lb-schminke.webp",
+    "credit": "https://commons.wikimedia.org/wiki/File:Haus_Schminke_in_L%C3%B6bau,_Sachsen_-_Au%C3%9Fenansicht_02.jpg",
+    "author": "JensKunstfreund",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "File:Haus Schminke in Löbau, Sachsen - Außenansicht 02.jpg",
+    "width": 960,
+    "height": 600,
+    "changes": "Resized Wikimedia thumbnail, cropped to 16:10 and converted to WebP."
+  },
+  "lb-turm": {
+    "src": "images/lb-turm.webp",
+    "credit": "https://commons.wikimedia.org/wiki/File:King-Friedrich-August-Tower_DSCF0034.JPG",
+    "author": "Hedwig Storch",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "File:King-Friedrich-August-Tower DSCF0034.JPG",
+    "width": 960,
+    "height": 600,
+    "changes": "Resized Wikimedia thumbnail, cropped to 16:10 and converted to WebP."
+  }
+}
