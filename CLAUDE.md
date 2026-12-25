@@ -21,7 +21,7 @@ _config_docker.yml   # Docker override (port binding)
 _data/               # YAML/JSON data files (navigation, authors, CV)
 _includes/           # Reusable HTML partials (header, footer, sidebar, etc.)
 _layouts/            # Page layout templates (default, single, archive, talk, cv)
-_pages/              # Theme pages: about.md (/phd/), cv.md (/phd/cv/), portfolio-landing.md (/portfolio/), dresden.html, 404.md
+_pages/              # Theme pages: about.md (/phd/), cv.md (/phd/cv/), portfolio-landing.md (/portfolio/), learned.html (/learned/), dresden.html, 404.md
 _plugins/            # Custom Jekyll plugins (Ruby 3 compatibility)
 _sass/               # Sass stylesheets
 assets/              # Static assets (JS, CSS, images, fonts)
@@ -45,6 +45,7 @@ bin/                 # Bundler binstubs
 
 - **`_config.yml`**: Central config — site metadata, author info, collection defaults, plugin list, permalink structure (`/phd/:categories/:title/`)
 - **`_data/navigation.yml`**: Header navigation links (most are currently commented out)
+- **`_data/learned.yml`**: Entries of the "Things I learned" page (`/learned/`), shown in file order: add new ones at the top. `learned` is the owner's own takeaway: never invent it, leave it out if not given
 - **Collections**: Posts, publications, talks, teaching (some collections are commented out in `_config.yml`)
 - **Plugins**: jekyll-feed, jekyll-sitemap, jekyll-redirect-from, jemoji
 
