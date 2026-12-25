@@ -327,13 +327,15 @@ html[data-theme="dark"] .page__content img {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .masthead,
-  #main,
-  .page__hero {
-    animation: none;
-  }
+/* The theme fades each page in after a delay; show the text right away */
+.masthead,
+#main,
+.page__hero,
+.page__footer {
+  animation: none;
+}
 
+@media (prefers-reduced-motion: reduce) {
   .page__content a {
     transition: none;
   }
