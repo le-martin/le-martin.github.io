@@ -64,7 +64,7 @@ A Lego Mindstorms robot that follows solid, dashed, curved, and zigzag lines whi
 
 ## Side projects
 
-Small tools I build in my own time. Each one is live on this site.
+Small tools I build in my own time, with Claude Code as a pair programmer. Each one is live on this site.
 
 ### How Wi-Fi learns the right speed
 
