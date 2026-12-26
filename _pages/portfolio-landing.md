@@ -101,7 +101,7 @@ I use these on my own day trips by train to guide me through the day. Each one h
 - Built reproducible software pipelines for large-scale experimentation and data analysis
 - Established and maintained the group's experimental testbed for performance evaluation
 - Supervised software engineering projects and mentored Master's students
-- SupraCoNeX (BMFTR): about 15% higher average throughput than Minstrel-HT in shielded-box experiments, 18% or more over the air
+- SupraCoNeX (BMBF): about 15% higher average throughput than Minstrel-HT in shielded-box experiments, 18% or more over the air
 
 ### Student Assistant
 

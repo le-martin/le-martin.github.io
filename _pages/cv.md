@@ -53,7 +53,7 @@ Braunschweig, Germany | December 2019 – December 2025
 - Configured state-of-the-art Wi-Fi routers running OpenWrt via UCI and LuCI.
 - Addressed practical constraints of commercial Wi-Fi chipsets, drivers, and Linux rate-control behavior.
 - Researched online learning, optimization, wireless networking, and resource allocation; collaborated with researchers and engineers across multiple institutions on wireless networking and open-source research projects.
-- Led Work Package 2 in the BMFTR-funded SupraCoNeX project, coordinating technical work, meetings, experiments, and deliverables.
+- Led Work Package 2 in the BMBF-funded SupraCoNeX project, coordinating technical work, meetings, experiments, and deliverables.
 - Contributed to research proposals and funding applications; supervised more than 10 student research, thesis, seminar, and assistant activities.
 - Created and delivered university course content and introduced Jupyter notebooks and automated grading.
 - Administered the institute website in TYPO3, including content editing and publishing and user and role management, and supported WSA-SCC Conference 2023.
@@ -107,7 +107,7 @@ October 2010 – November 2019
 
 ## Research and Project Leadership
 
-### SupraCoNeX — BMFTR-funded research project
+### SupraCoNeX — BMBF-funded research project
 
 2020 – 2024
 
