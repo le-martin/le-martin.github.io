@@ -29,8 +29,8 @@ redirect_from:
 <a id="section_talks"></a>
 ## Talks (5)
 - Multi-Armed Bandits für WLAN-Optimierung (in German), Interdisziplinäres Seminar des Masterstudiengangs Digitale Kommunikation und Medientechnologie, Nov. 2024.
-- Multi-Armed Bandits in IEEE 802.11ac: Efficient Algorithms and Testbed Experiments, AssiEx 2024 @ Telenor, 23th Aug. 2024.
-- Multi-Armed Bandits in Wi-Fi (in German) - [YouTube Link](https://www.youtube.com/live/BC5rNm-lbaQ?si=5N3WInZKa9ZbSt7Q&t=11482), Freifunk/openWRT @ c-base in Berlin, 23th Jan. 2024.
+- Multi-Armed Bandits in IEEE 802.11ac: Efficient Algorithms and Testbed Experiments, AssiEx 2024 @ Telenor, 23rd Aug. 2024.
+- Multi-Armed Bandits in Wi-Fi (in German) - [YouTube Link](https://www.youtube.com/live/BC5rNm-lbaQ?si=5N3WInZKa9ZbSt7Q&t=11482), Freifunk/openWRT @ c-base in Berlin, 23rd Jan. 2024.
 - Introduction to Multi-Armed Bandits, Advanced Topics in Communications Theory, Dec. 2022.
 - Machinelles Lernen für Wi-Fi (in German), VDE ProfDate, Oct. 2021.
 
@@ -67,24 +67,24 @@ redirect_from:
 - Technology and Innovation Management (previous: Management of Research and Development Processes) (Winter term 2020/21 - Winter term 2024/25) as organizer
 - Introduction to Programming for Non-Computer Scientists (Winter term 2022/23 - Winter term 2024/25) as course content creator, organizer and supervisor
 - Advanced Topics in Communications Theory (Winter term 2022/23) as lecturer
-- Signals and Systems (Summer term 2021 - Winter term 2023/24) as teaching assistent
-- Information Theory (Winter term 2020/21 - Winter term 2022/23) as teaching assistent
-- Optimization and Game Theory (Summer term 2020 - Summer term 2022) as teaching assistent
+- Signals and Systems (Summer term 2021 - Winter term 2023/24) as teaching assistant
+- Information Theory (Winter term 2020/21 - Winter term 2022/23) as teaching assistant
+- Optimization and Game Theory (Summer term 2020 - Summer term 2022) as teaching assistant
 
 ![Teaching Activities](/images/teaching_timeline_grey.webp){: width="2100" height="817" loading="lazy"}
 (A darker bar indicates a greater level of contribution and responsibility.)
 
 <a id="proposals"></a>
-## Proposals (3)
+## Proposals (4)
 - Contributed to writing a DFG proposal (Nov 2024)
 - Applied for fundings for Modernization of the module "Signals and Systems" under the Project Promoting Digital education through Global Interconnection (ProDiGI) (Jan 2022 - approved)
 - Applied for decentralized study quality funding (in German: SQM) to employ a student assistant for support in Signals and Systems course (Dec 2021 - approved)
 - Applied for decentralized study quality funding (in German: SQM) for a server for fundamental courses (Dec 2021 - approved)
 
 <a id="section_supervised-students"></a>
-## Supervised Students (13)
-### Master Thesis (2)
-- R. S. - Wi-Fi rate adaptation with Deep Reinforcement Learning and Implementation on actual hardware (?)
+## Supervised Students (14)
+### Master Thesis (3)
+- R. S. - Wi-Fi rate adaptation with Deep Reinforcement Learning and Implementation on actual hardware
 - T. R. - Efficient Resource Allocation in IEEE 802.11 networks using Multi-Armed Bandits (Dec 2022 - June 2023)
 - Z. C. - Proactive Resource Allocation for Vehicular Communication with Deep Reinforcement Learning (Feb 2021 - Aug 2021)
 
@@ -110,8 +110,8 @@ redirect_from:
 - R. S. - Deep Q-Network-based Rate Adaptation for IEEE 802.11ac Networks (GSoC 2025)
 
 <a id="section_institute-tasks"></a>
-## University/Institute Projects and Courses (12)
-### Responsibilies (4)
+## University/Institute Projects and Courses (13)
+### Responsibilities (4)
 - TUBS IfN Website Admin
 - Beverage manager and fridge checker
 - Poster print manager
@@ -119,7 +119,7 @@ redirect_from:
 
 ### Institute-internal Projects (3)
 - Introduction of Jupyter Notebooks for Teaching with automated grading, introduced to:
-  - TU Braunschweig through TU Insights: Digitales in der Lehre (23th Nov. 2021 - [StudIP Link](https://studip.tu-braunschweig.de/plugins.php/ocvv/ocvv/ocframe?vid=2477b1f8-0cf3-46d2-9a29-60c39b6fcf53))
+  - TU Braunschweig through TU Insights: Digitales in der Lehre (23rd Nov. 2021 - [StudIP Link](https://studip.tu-braunschweig.de/plugins.php/ocvv/ocvv/ocframe?vid=2477b1f8-0cf3-46d2-9a29-60c39b6fcf53))
   - Leichtweiß-Institute for Hydraulic Engineering and Water Resources
   - Institute for Materials Science
 - Literature library - discontinued
