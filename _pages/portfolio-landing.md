@@ -8,7 +8,7 @@ author_profile: true
 
 My research uses multi-armed bandits to choose transmission rates in Wi-Fi networks. I write the Python software and build the testbeds to evaluate these algorithms on real IEEE 802.11 hardware.
 
-I'm looking for a job in wireless systems or research software engineering. [Message me on LinkedIn](https://linkedin.com/in/martinle92).
+I'm looking for a job in wireless systems or research software engineering, available from February 2027. [Message me on LinkedIn](https://linkedin.com/in/martinle92).
 
 ## About me
 
@@ -101,7 +101,7 @@ I use these on my own day trips by train to guide me through the day. Each one h
 - Built reproducible software pipelines for large-scale experimentation and data analysis
 - Established and maintained the group's experimental testbed for performance evaluation
 - Supervised software engineering projects and mentored Master's students
-- SupraCoNeX (BMFTR): +18% throughput
+- SupraCoNeX (BMFTR): about 15% higher average throughput than Minstrel-HT in shielded-box experiments, 18% or more over the air
 
 ### Student Assistant
 
@@ -150,7 +150,7 @@ Thesis: *"Wi-Fi Interference Management: Periodic Remote Selection of Least Inte
 - **Data & ML:** PyTorch, scikit-learn, Polars / Pandas, NumPy
 - **Tooling:** Git, Jupyter / Marimo, Matplotlib / Seaborn, REST APIs
 - **Systems:** Linux, OpenWrt, macOS, Windows
-- **Spoken:** German (native), English (fluent), Korean (upper intermediate), Vietnamese (upper intermediate)
+- **Spoken:** German (native), English (fluent), Korean (limited working proficiency), Vietnamese (basic)
 
 ## Contact
 

@@ -14,7 +14,7 @@ redirect_from:
 
 **Wireless Systems Researcher \| Research Software Engineer \| Doctoral Candidate**
 
-Open to new roles in wireless systems and research software engineering. Contact me on [LinkedIn](https://linkedin.com/in/martinle92).
+Open to new roles in wireless systems and research software engineering, available from February 2027. Contact me on [LinkedIn](https://linkedin.com/in/martinle92).
 
 Dresden, Germany  
 LinkedIn: <https://linkedin.com/in/martinle92>  
@@ -31,7 +31,7 @@ Strong background in experimental Wi-Fi testbed design, measurement automation, 
 
 Author and co-author of journal articles, conference papers, and a book chapter published through IEEE, ACM, and Springer. Experienced as a lecturer, course-content creator, teaching assistant, research-project work-package lead, student supervisor, and peer reviewer.
 
-The dissertation was submitted on 21 August 2026. The defense date is to be determined. The degree to be awarded upon successful completion is Dr.-Ing.
+The dissertation was submitted on 21 August 2026. The defense is scheduled for late January 2027. The degree to be awarded upon successful completion is Dr.-Ing.
 
 ## Core Expertise
 
@@ -48,7 +48,7 @@ Braunschweig, Germany | December 2019 – December 2025
 - Developed multi-armed-bandit rate-adaptation algorithms for IEEE 802.11 Wi-Fi systems, including WiFi-CUTS based on cascaded unimodal Thompson sampling.
 - Advanced algorithms from theoretical modeling and numerical simulation to implementation and experimental validation on commercial hardware.
 - Established and operated a Wi-Fi testbed for shielding-box and over-the-air experiments and built reproducible workflows for configuration, execution, monitoring, data collection, and evaluation.
-- Demonstrated about 18% higher average throughput than Linux Minstrel-HT, at least 56% higher throughput during the initial 0.7 seconds of over-the-air experiments, and at least 86% lower average regret in numerical simulations.
+- Demonstrated about 15% higher average throughput than Linux Minstrel-HT in shielded-box testbed experiments, 18% or more over the air, at least 56% higher throughput during the initial 0.7 seconds of over-the-air experiments, and at least 86% lower average regret in numerical simulations.
 - Developed Python packages and APIs for monitoring and controlling Wi-Fi parameters on Linux and OpenWrt and verified data transmitted through kernel-to-user-space interfaces.
 - Configured state-of-the-art Wi-Fi routers running OpenWrt via UCI and LuCI.
 - Addressed practical constraints of commercial Wi-Fi chipsets, drivers, and Linux rate-control behavior.
@@ -93,7 +93,7 @@ December 2019 – Present | Degree to be awarded: Dr.-Ing.
 
 Dissertation: *Rate Adaptation in IEEE 802.11 Networks Using Multi-Armed Bandits: Design, Implementation, and Experiments*
 
-- Dissertation submitted on 21 August 2026; defense date to be determined.
+- Dissertation submitted on 21 August 2026; defense scheduled for late January 2027.
 - Focus: Wi-Fi rate adaptation, IEEE 802.11, multi-armed bandits, machine learning in communications, experimental wireless networking, optimization, game theory, and simulation.
 - Published through IEEE Transactions on Communications, IEEE CQR, and ACM MobiCom.
 
