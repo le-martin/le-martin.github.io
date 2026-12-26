@@ -12,9 +12,9 @@ redirect_from:
 
 # Martin Le
 
-**Wireless Systems Researcher \| Research Software Engineer \| Doctoral Candidate**
+**Wireless Systems Engineer \| Wi-Fi Algorithms, Linux/OpenWrt & Online Learning**
 
-Open to new roles in wireless systems and research software engineering, available from February 2027. Contact me on [LinkedIn](https://linkedin.com/in/martinle92).
+Open to new roles in wireless systems and research software engineering, available from February 2027. Contact me on [LinkedIn](https://linkedin.com/in/martinle92) or [download this CV as a PDF](/files/Martin_Le_CV.pdf) (2 pages).
 
 Dresden, Germany  
 LinkedIn: <https://linkedin.com/in/martinle92>  

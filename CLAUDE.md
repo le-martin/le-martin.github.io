@@ -99,6 +99,10 @@ The theme's sample posts, publications, talks, teaching pages and demo pages wer
 - Font Awesome is served as two small fonts holding only the icons the templates use (`scripts/subset_icons.py`, output in `_sass/layout/_icons.scss`). Other icons still work but make the browser load the full fonts, so rerun the script after adding icons.
 - Save pictures at the size they are shown (at most about 2100px wide) as WebP.
 
+### CV download
+
+`files/Martin_Le_CV.pdf` is the public web version of the CV, linked from the CV page and the portfolio. It must not contain the personal email; replace the file when the owner sends a new web version.
+
 ### Pages
 
 Static pages live in `_pages/` — disable a page by appending `.disabled` to the filename.
