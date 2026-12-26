@@ -8,7 +8,7 @@ author_profile: true
 
 My research uses multi-armed bandits to choose transmission rates in Wi-Fi networks. I write the Python software and build the testbeds to evaluate these algorithms on real IEEE 802.11 hardware.
 
-I'm looking for a job in wireless systems or research software engineering, available from February 2027. [Message me on LinkedIn](https://linkedin.com/in/martinle92).
+I'm looking for a job in wireless systems or research software engineering, available from February 2027. [Message me on LinkedIn](https://linkedin.com/in/martinle92) or [download my CV (PDF)](/files/Martin_Le_CV.pdf).
 
 ## About me
 
@@ -154,4 +154,4 @@ Thesis: *"Wi-Fi Interference Management: Periodic Remote Selection of Least Inte
 
 ## Contact
 
-I'm open to new roles. You can reach me on [LinkedIn](https://linkedin.com/in/martinle92). My [PhD site](/phd/) has more detail about the research.
+I'm open to new roles. You can reach me on [LinkedIn](https://linkedin.com/in/martinle92) or [download my CV (PDF)](/files/Martin_Le_CV.pdf). My [PhD site](/phd/) has more detail about the research.
